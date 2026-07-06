@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Σχολικό Ημερολόγιο - Ψυχικό</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+  }
+  .container { max-width: 1400px; margin: 0 auto; }
+  header {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    text-align: center;
+    position: relative;
+  }
+  h1 {
+    color: #4a3f8f;
+    font-size: 2.2em;
+    margin-bottom: 8px;
+  }
+  .subtitle {
+    color: #666;
+    margin-bottom: 22px;
+    font-size: 1.05em;
+  }
+  .selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #f5f3ff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .selector label { font-weight: 600; color: #4a3f8f; }
+  .year-input {
+    padding: 10px 16px;
+    font-size: 1.1em;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    background: white;
+    color: #4a3f8f;
+    font-weight: 600;
+    outline: none;
+    width: 110px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .year-input:focus { border-color: #764ba2; }
+  .year-input.error { border-color: #e53e3e; background: #fff5f5; }
+  .year-preview {
+    color: #764ba2;
+    font-weight: 700;
+    font-size: 1.1em;
+    min-width: 110px;
+  }
+  .error-msg {
+    color: #e53e3e;
+    font-size: 0.85em;
+    margin-top: 8px;
+    font-weight: 600;
+    min-height: 1.2em;
+  }
+
+  .export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+    transition: all 0.25s;
+  }
+  .export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 62, 62, 0.45);
+  }
+  .export-btn:active { transform: translateY(0); }
+  .export-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .export-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .summary {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .stat {
+    text-align: center;
+    padding: 18px 12px;
+    background: linear-gradient(135deg, #f5f3ff, #e0e7ff);
+    border-radius: 15px;
+  }
+  .stat-value {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #4a3f8f;
+    word-break: break-word;
+  }
+  .stat-label {
+    color: #666;
+    font-size: 0.88em;
+    margin-top: 6px;
+  }
+
+  .months-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+  }
+  .month-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeIn 0.4s ease;
+  }
+  .month-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #e0e7ff;
+  }
+  .month-name {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #4a3f8f;
+  }
+  .month-total {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95em;
+  }
+
+  .calendar {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .calendar th {
+    background: linear-gradient(135deg, #f5f3ff, #e0e7ff);
+    color: #4a3f8f;
+    font-weight: 700;
+    padding: 12px 4px;
+    text-align: center;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .calendar td {
+    border: 1px solid #e2e8f0;
+    height: 60px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 0.9em;
+    position: relative;
+    transition: all 0.2s;
+    padding: 4px 2px;
+  }
+  .calendar td.empty {
+    background: #fafafa;
+    border-color: #f0f0f0;
+  }
+  .calendar td.weekend {
+    background: #fef5f5;
+    color: #e53e3e;
+    font-weight: 600;
+  }
+  .calendar td.school-day {
+    background: #f0fff4;
+    color: #2f855a;
+    font-weight: 700;
+    border-color: #9ae6b4;
+  }
+  .calendar td.holiday {
+    background: #fff5f5;
+    color: #c53030;
+    font-weight: 600;
+    border-color: #feb2b2;
+  }
+  .calendar td.vacation {
+    background: #fffff0;
+    color: #b7791f;
+    font-weight: 600;
+    border-color: #f6e05e;
+  }
+  .calendar td.inauguration {
+    background: linear-gradient(135deg, #bee3f8, #90cdf4);
+    color: #2b6cb0;
+    font-weight: 700;
+    border-color: #63b3ed;
+  }
+  .calendar td.last-day {
+    background: linear-gradient(135deg, #feebc8, #fbd38d);
+    color: #7b341e;
+    font-weight: 700;
+    border-color: #f6ad55;
+  }
+  .calendar td:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .day-number {
+    display: block;
+    font-size: 1.1em;
+    line-height: 1.2;
+  }
+  .day-event {
+    display: block;
+    font-size: 0.62em;
+    margin-top: 3px;
+    line-height: 1.1;
+    font-weight: 600;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-height: 2.2em;
+  }
+
+  .note {
+    background: #fffaf0;
+    border-left: 4px solid #ed8936;
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin-top: 25px;
+    font-size: 0.9em;
+    color: #744210;
+    line-height: 1.8;
+  }
+  .note strong { color: #c05621; }
+  .note-title {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: #c05621;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95em;
+  }
+  .legend-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    border: 2px solid;
+  }
+  .legend-box.school { background: #f0fff4; border-color: #9ae6b4; }
+  .legend-box.weekend { background: #fef5f5; border-color: #feb2b2; }
+  .legend-box.holiday { background: #fff5f5; border-color: #feb2b2; }
+  .legend-box.vacation { background: #fffff0; border-color: #f6e05e; }
+  .legend-box.inauguration { background: #bee3f8; border-color: #63b3ed; }
+  .legend-box.last { background: #feebc8; border-color: #f6ad55; }
+
+  /* ===== PDF Export Container ===== */
+  #pdfContainer {
+    position: fixed;
+    left: -99999px;
+    top: 0;
+    width: 860px; /* Αυξήθηκε το πλάτος */
+    background: white;
+    padding: 18px 15px; /* Μειώθηκε το πλάγιο padding */
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+  }
+  #pdfContainer .pdf-title {
+    text-align: center;
+    color: #4a3f8f;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  #pdfContainer .pdf-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  #pdfContainer .pdf-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  #pdfContainer .pdf-stat {
+    background: linear-gradient(135deg, #f5f3ff, #e0e7ff);
+    padding: 10px 6px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  #pdfContainer .pdf-stat-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #4a3f8f;
+  }
+  #pdfContainer .pdf-stat-label {
+    font-size: 10px;
+    color: #666;
+    margin-top: 3px;
+  }
+  /* 3 στήλες αντί 4 */
+  #pdfContainer .pdf-months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px; /* Μειώθηκε το κενό μεταξύ στηλών */
+  }
+  #pdfContainer .pdf-month {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px; /* Μειώθηκε το εσωτερικό padding */
+    background: white;
+  }
+  #pdfContainer .pdf-month-header {
+    text-align: center;
+    font-weight: 700;
+    color: #4a3f8f;
+    font-size: 13px;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom: 2px solid #e0e7ff;
+  }
+  #pdfContainer .pdf-month-total {
+    text-align: center;
+    font-size: 11px;
+    color: #667eea;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  #pdfContainer .pdf-calendar {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  #pdfContainer .pdf-calendar th {
+    background: #f5f3ff;
+    color: #4a3f8f;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 0;
+    text-align: center;
+  }
+  #pdfContainer .pdf-calendar td {
+    border: 1px solid #e2e8f0;
+    height: 30px;
+    text-align: center;
+    font-size: 12px;
+    padding: 2px;
+    line-height: 1;
+    vertical-align: middle;
+  }
+  #pdfContainer .pdf-calendar td.empty { background: #fafafa; }
+  #pdfContainer .pdf-calendar td.weekend { background: #fef5f5; color: #e53e3e; }
+  #pdfContainer .pdf-calendar td.school-day { background: #f0fff4; color: #2f855a; font-weight: 700; }
+  #pdfContainer .pdf-calendar td.holiday { background: #fff5f5; color: #c53030; font-weight: 600; }
+  #pdfContainer .pdf-calendar td.vacation { background: #fffff0; color: #b7791f; font-weight: 600; }
+  #pdfContainer .pdf-calendar td.inauguration { background: #bee3f8; color: #2b6cb0; font-weight: 700; }
+  #pdfContainer .pdf-calendar td.last-day { background: #feebc8; color: #7b341e; font-weight: 700; }
+  #pdfContainer .pdf-event {
+    display: block;
+    font-size: 7px;
+    line-height: 1;
+    margin-top: 2px;
+    font-weight: 600;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  
+  /* PDF Legend */
+  #pdfContainer .pdf-legend {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+  }
+  #pdfContainer .pdf-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8px;
+    color: #444;
+    font-weight: 600;
+  }
+  #pdfContainer .pdf-legend-box {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    border: 1.5px solid;
+    flex-shrink: 0;
+  }
+  #pdfContainer .pdf-legend-box.school { background: #f0fff4; border-color: #9ae6b4; }
+  #pdfContainer .pdf-legend-box.weekend { background: #fef5f5; border-color: #feb2b2; }
+  #pdfContainer .pdf-legend-box.holiday { background: #fff5f5; border-color: #feb2b2; }
+  #pdfContainer .pdf-legend-box.vacation { background: #fffff0; border-color: #f6e05e; }
+  #pdfContainer .pdf-legend-box.inauguration { background: #bee3f8; border-color: #63b3ed; }
+  #pdfContainer .pdf-legend-box.last { background: #feebc8; border-color: #f6ad55; }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2f855a;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    font-weight: 600;
+    z-index: 9999;
+    animation: slideIn 0.3s ease;
+  }
+  .toast.error { background: #e53e3e; }
+  @keyframes slideIn {
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  /* ===== About Button & Modal ===== */
+  .about-btn {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.3s ease;
+  }
+  .about-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+  }
+  .about-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: #764ba2;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(74, 63, 143, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal-content {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .modal-overlay.active .modal-content {
+    transform: scale(1);
+  }
+  .modal-title {
+    font-size: 1.4em;
+    font-weight: 700;
+    color: #4a3f8f;
+    margin-bottom: 5px;
+  }
+  .modal-version {
+    font-size: 0.9em;
+    color: #764ba2;
+    font-weight: 600;
+    margin-bottom: 25px;
+  }
+  .modal-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    margin: 0 auto 25px auto;
+    border-radius: 2px;
+  }
+  .modal-architect-label {
+    font-size: 0.75em;
+    letter-spacing: 2px;
+    color: #888;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .modal-architect-name {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #4a3f8f;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+  .modal-close-btn {
+    padding: 10px 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+  }
+  .modal-close-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.45);
+  }
+</style>
+</head>
+<body>
+
+<!-- About Button -->
+<button class="about-btn" id="aboutBtn" title="Πληροφορίες">
+  <svg viewBox="0 0 24 24"><path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg>
+</button>
+
+<!-- About Modal -->
+<div class="modal-overlay" id="aboutModal">
+  <div class="modal-content">
+    <div class="modal-title">Ημερολόγιο Σχολείων Ψυχικού</div>
+    
+    <!-- ========================================== -->
+    <!-- ΕΔΩ ΑΛΛΑΖΕΙΣ ΤΗΝ ΕΚΔΟΣΗ ΤΗΣ ΕΦΑΡΜΟΓΗΣ (VERSION) -->
+    <!-- ========================================== -->
+    <div class="modal-version">v.10</div>
+    
+    <div class="modal-divider"></div>
+    
+    <div class="modal-architect-label">PROGRAM ARCHITECT</div>
+    <div class="modal-architect-name">GEORGE PETRAKIS</div>
+    
+    <button class="modal-close-btn" id="closeModalBtn">Κλείσιμο</button>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <h1>📚 Σχολικό Ημερολόγιο</h1>
+    <p class="subtitle">Σχολείο Ψυχικού — Αθήνα</p>
+    <div class="selector">
+      <label for="yearInput">Σχολική Χρονιά:</label>
+      <input type="text" id="yearInput" class="year-input" placeholder="π.χ. 2026" maxlength="4" inputmode="numeric">
+      <span class="year-preview" id="yearPreview"></span>
+    </div>
+    <div class="error-msg" id="errorMsg"></div>
+    <br>
+    <button id="exportBtn" class="export-btn" title="Εξαγωγή σε PDF (Α4 Portrait)">
+      <svg viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M12,12L16,16H13.5V19H10.5V16H8L12,12Z"/></svg>
+      Εξαγωγή σε PDF
+    </button>
+  </header>
+
+  <div class="summary" id="summary"></div>
+  <div class="months-grid" id="monthsGrid"></div>
+
+  <div class="note">
+    <div class="note-title">📋 Υπόμνημα & Σημειώσεις</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-box school"></div><span>Σχολική μέρα</span></div>
+      <div class="legend-item"><div class="legend-box weekend"></div><span>Σαββατοκύριακο</span></div>
+      <div class="legend-item"><div class="legend-box holiday"></div><span>Αργία</span></div>
+      <div class="legend-item"><div class="legend-box vacation"></div><span>Διακοπές</span></div>
+      <div class="legend-item"><div class="legend-box inauguration"></div><span>Αγιασμός</span></div>
+      <div class="legend-item"><div class="legend-box last"></div><span>Λήξη μαθημάτων</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Κρυφό container για το PDF -->
+<div id="pdfContainer"></div>
+
+<script>
+const dayNames = ['Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ', 'Κυρ'];
+
+function getOrthodoxEaster(year) {
+  const a = year % 4;
+  const b = year % 7;
+  const c = year % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const month = Math.floor((d + e + 114) / 31);
+  const day = ((d + e + 114) % 31) + 1;
+  const julian = new Date(year, month - 1, day);
+  return new Date(julian.getTime() + 13 * 24 * 60 * 60 * 1000);
+}
+
+function addDays(date, n) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + n);
+  return d;
+}
+function sameDay(a, b) {
+  return a.getFullYear() === b.getFullYear() &&
+         a.getMonth() === b.getMonth() &&
+         a.getDate() === b.getDate();
+}
+function isWeekend(d) { const w = d.getDay(); return w === 0 || w === 6; }
+function fmtDate(d) { return d.toLocaleDateString('el-GR', { day:'2-digit', month:'2-digit', year:'numeric' }); }
+function getDayOfWeek(d) { return d.getDay() === 0 ? 6 : d.getDay() - 1; }
+
+
+/* ====================================================================== */
+/* ===== ΚΑΝΟΝΕΣ ΥΠΟΛΟΓΙΣΜΟΥ ΗΜΕΡΟΛΟΓΙΟΥ (ΕΔΩ ΠΡΟΣΑΡΜΟΖΟΝΤΑΙ ΟΙ ΗΜΕΡΟΜΗΝΙΕΣ) ===== */
+/* ====================================================================== */
+function buildConfig(startYear) {
+  const endYear = startYear + 1;
+  const easter = getOrthodoxEaster(endYear);
+
+  // Κανόνας 1: Αγιασμός - 11 Σεπτεμβρίου (ή επόμενη εργάσιμη αν πέφτει Σ/Κ)
+  let inauguration = new Date(startYear, 8, 11);
+  while (isWeekend(inauguration)) inauguration = addDays(inauguration, 1);
+
+  // Κανόνας 2: Λήξη μαθημάτων - 15 Ιουνίου (ή προηγούμενη εργάσιμη αν πέφτει Σ/Κ)
+  let lastSchoolDay = new Date(endYear, 5, 15);
+  while (isWeekend(lastSchoolDay)) lastSchoolDay = addDays(lastSchoolDay, -1);
+
+  // Κανόνας 3: Κινητές Αργίες υπολογίζονται βάσει Ορθόδοξου Πάσχα
+  const cleanMonday  = addDays(easter, -48); // Καθαρά Δευτέρα
+  const holySpirit   = addDays(easter, 50);  // Αγίου Πνεύματος
+
+  const holidays = [
+    { date: new Date(startYear, 9, 26), name: '26η Οκτ' },
+    { date: new Date(startYear, 9, 28), name: '28η Οκτ' },
+    { date: new Date(endYear, 2, 25),   name: '25η Μαρ' },
+    { date: new Date(endYear, 4, 1),    name: 'Πρωτομ.' },
+    { date: cleanMonday,                name: 'Καθ.Δευ' },
+    { date: holySpirit,                 name: 'Αγ.Πνεύ' },
+  ];
+
+  // Κανόνας 4: Διακοπές Χριστουγέννων (24/12 – 7/1) & Διακοπές Πάσχα (Μ. Δευτέρα για 2 εβδομάδες)
+  const vacations = [
+    // Το \u00AD είναι αόρατη παύλα (soft hyphen) για σωστή αλλαγή γραμμής
+    { start: new Date(startYear, 11, 24), end: new Date(endYear, 0, 7),  name: 'Χριστού\u00ADγεννα' },
+    { start: addDays(easter, -6),         end: addDays(easter, 6),       name: 'Πάσχα' },
+  ];
+
+  return { inauguration, lastSchoolDay, easter, holidays, vacations };
+}
+/* ====================================================================== */
+
+
+function getDayInfo(date, cfg) {
+  if (sameDay(date, cfg.inauguration)) return { type: 'inauguration', label: 'Αγιασμός' };
+  if (sameDay(date, cfg.lastSchoolDay)) return { type: 'last-day', label: 'Λήξη' };
+  if (date < cfg.inauguration || date > cfg.lastSchoolDay) return { type: 'outside', label: '' };
+  if (isWeekend(date)) return { type: 'weekend', label: '' };
+  for (const h of cfg.holidays) {
+    if (sameDay(date, h.date)) return { type: 'holiday', label: h.name };
+  }
+  for (const v of cfg.vacations) {
+    if (date >= v.start && date <= v.end) return { type: 'vacation', label: v.name };
+  }
+  return { type: 'school-day', label: '' };
+}
+
+function computeMonthData(startYear, endYear, cfg) {
+  const monthConfigs = [
+    { year: startYear, month: 8,  label: 'Σεπτέμβριος ' + startYear, shortLabel: 'ΣΕΠΤ' },
+    { year: startYear, month: 9,  label: 'Οκτώβριος ' + startYear, shortLabel: 'ΟΚΤ' },
+    { year: startYear, month: 10, label: 'Νοέμβριος ' + startYear, shortLabel: 'ΝΟΕΜ' },
+    { year: startYear, month: 11, label: 'Δεκέμβριος ' + startYear, shortLabel: 'ΔΕΚ' },
+    { year: endYear,   month: 0,  label: 'Ιανουάριος ' + endYear, shortLabel: 'ΙΑΝ' },
+    { year: endYear,   month: 1,  label: 'Φεβρουάριος ' + endYear, shortLabel: 'ΦΕΒ' },
+    { year: endYear,   month: 2,  label: 'Μάρτιος ' + endYear, shortLabel: 'ΜΑΡ' },
+    { year: endYear,   month: 3,  label: 'Απρίλιος ' + endYear, shortLabel: 'ΑΠΡ' },
+    { year: endYear,   month: 4,  label: 'Μάιος ' + endYear, shortLabel: 'ΜΑΪ' },
+    { year: endYear,   month: 5,  label: 'Ιούνιος ' + endYear, shortLabel: 'ΙΟΥΝ' },
+    { year: endYear,   month: 6,  label: 'Ιούλιος ' + endYear, shortLabel: 'ΙΟΥΛ' },
+  ];
+
+  let totalDays = 0;
+  const results = monthConfigs.map(mc => {
+    const firstDay = new Date(mc.year, mc.month, 1);
+    const daysInMonth = new Date(mc.year, mc.month + 1, 0).getDate();
+    const startingDay = getDayOfWeek(firstDay);
+    
+    let schoolDays = 0;
+    const calendarDays = [];
+    
+    for (let i = 0; i < startingDay; i++) {
+      calendarDays.push({ type: 'empty', day: '', label: '' });
+    }
+    
+    for (let d = 1; d <= daysInMonth; d++) {
+      const currentDate = new Date(mc.year, mc.month, d);
+      const info = getDayInfo(currentDate, cfg);
+      if (info.type === 'school-day' || info.type === 'inauguration' || info.type === 'last-day') {
+        schoolDays++;
+      }
+      calendarDays.push({ 
+        type: info.type, 
+        day: d, 
+        label: info.label,
+        date: currentDate
+      });
+    }
+    
+    totalDays += schoolDays;
+    return { label: mc.label, shortLabel: mc.shortLabel, schoolDays, calendarDays };
+  });
+
+  return { totalDays, results };
+}
+
+function render(startYear) {
+  const endYear = startYear + 1;
+  const cfg = buildConfig(startYear);
+  const { totalDays, results } = computeMonthData(startYear, endYear, cfg);
+
+  document.getElementById('summary').innerHTML = `
+    <div class="stat">
+      <div class="stat-value">${totalDays}</div>
+      <div class="stat-label">Συνολικές Σχολικές Ημέρες</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">${fmtDate(cfg.inauguration)}</div>
+      <div class="stat-label">Αγιασμός / Έναρξη</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">${fmtDate(cfg.lastSchoolDay)}</div>
+      <div class="stat-label">Λήξη Μαθημάτων</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">${fmtDate(cfg.easter)}</div>
+      <div class="stat-label">Κυριακή Πάσχα</div>
+    </div>
+  `;
+
+  document.getElementById('monthsGrid').innerHTML = results.map(r => {
+    let html = `
+      <div class="month-card">
+        <div class="month-header">
+          <div class="month-name">${r.label}</div>
+          <div class="month-total">${r.schoolDays} σχολικές μέρες</div>
+        </div>
+        <table class="calendar">
+          <thead>
+            <tr>${dayNames.map(d => `<th>${d}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+    `;
+    
+    for (let i = 0; i < r.calendarDays.length; i += 7) {
+      html += '<tr>';
+      for (let j = 0; j < 7; j++) {
+        const dayInfo = r.calendarDays[i + j] || { type: 'empty', day: '', label: '' };
+        const cellClass = dayInfo.type;
+        const eventLabel = dayInfo.label ? `<span class="day-event">${dayInfo.label}</span>` : '';
+        const titleText = dayInfo.date ? fmtDate(dayInfo.date) : '';
+        html += `<td class="${cellClass}" title="${titleText}">
+          <span class="day-number">${dayInfo.day}</span>
+          ${eventLabel}
+        </td>`;
+      }
+      html += '</tr>';
+    }
+    
+    html += `
+          </tbody>
+        </table>
+      </div>
+    `;
+    
+    return html;
+  }).join('');
+}
+
+/* ===== PDF Export ===== */
+function buildPdfHtml(startYear, endYear, cfg, totalDays, results) {
+  const monthsHtml = results.map(r => {
+    let rows = '';
+    for (let i = 0; i < r.calendarDays.length; i += 7) {
+      rows += '<tr>';
+      for (let j = 0; j < 7; j++) {
+        const dayInfo = r.calendarDays[i + j] || { type: 'empty', day: '', label: '' };
+        // Αντικαθιστούμε το αόρατο soft hyphen με ορατή παύλα και <br> για το PDF
+        const safePdfLabel = dayInfo.label ? dayInfo.label.replace('\u00AD', '-<br>') : '';
+        const eventLabel = safePdfLabel ? `<span class="pdf-event">${safePdfLabel}</span>` : '';
+        rows += `<td class="${dayInfo.type}">${dayInfo.day}${eventLabel}</td>`;
+      }
+      rows += '</tr>';
+    }
+    return `
+      <div class="pdf-month">
+        <div class="pdf-month-header">${r.shortLabel}</div>
+        <div class="pdf-month-total">${r.schoolDays} μέρες</div>
+        <table class="pdf-calendar">
+          <thead><tr>${dayNames.map(d => `<th>${d}</th>`).join('')}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    `;
+  }).join('');
+
+  // Χρωματικό Υπόμνημα για το PDF (Αντί για κανόνες)
+  const legendHtml = `
+    <div class="pdf-legend">
+      <div class="pdf-legend-item"><div class="pdf-legend-box school"></div><span>Σχολική μέρα</span></div>
+      <div class="pdf-legend-item"><div class="pdf-legend-box weekend"></div><span>Σαβ/κο</span></div>
+      <div class="pdf-legend-item"><div class="pdf-legend-box holiday"></div><span>Αργία</span></div>
+      <div class="pdf-legend-item"><div class="pdf-legend-box vacation"></div><span>Διακοπές</span></div>
+      <div class="pdf-legend-item"><div class="pdf-legend-box inauguration"></div><span>Αγιασμός</span></div>
+      <div class="pdf-legend-item"><div class="pdf-legend-box last"></div><span>Λήξη μαθημάτων</span></div>
+    </div>
+  `;
+
+  return `
+    <div class="pdf-title">📚 Σχολικό Ημερολόγιο ${startYear}–${endYear}</div>
+    <div class="pdf-subtitle">Σχολείο Ψυχικού — Αθήνα</div>
+    <div class="pdf-summary">
+      <div class="pdf-stat">
+        <div class="pdf-stat-value">${totalDays}</div>
+        <div class="pdf-stat-label">Σχολικές Ημέρες</div>
+      </div>
+      <div class="pdf-stat">
+        <div class="pdf-stat-value">${fmtDate(cfg.inauguration)}</div>
+        <div class="pdf-stat-label">Αγιασμός</div>
+      </div>
+      <div class="pdf-stat">
+        <div class="pdf-stat-value">${fmtDate(cfg.lastSchoolDay)}</div>
+        <div class="pdf-stat-label">Λήξη</div>
+      </div>
+      <div class="pdf-stat">
+        <div class="pdf-stat-value">${fmtDate(cfg.easter)}</div>
+        <div class="pdf-stat-label">Πάσχα</div>
+      </div>
+    </div>
+    <div class="pdf-months">${monthsHtml}</div>
+    <div class="pdf-legend-container">${legendHtml}</div>
+  `;
+}
+
+function showToast(message, isError = false) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const toast = document.createElement('div');
+  toast.className = 'toast' + (isError ? ' error' : '');
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+async function exportToPDF() {
+  const btn = document.getElementById('exportBtn');
+  const originalText = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '⏳ Δημιουργία PDF...';
+
+  try {
+    const startYear = parseInt(document.getElementById('yearInput').value);
+    const endYear = startYear + 1;
+    const cfg = buildConfig(startYear);
+    const { totalDays, results } = computeMonthData(startYear, endYear, cfg);
+
+    const pdfContainer = document.getElementById('pdfContainer');
+    pdfContainer.innerHTML = buildPdfHtml(startYear, endYear, cfg, totalDays, results);
+
+    await new Promise(r => setTimeout(r, 100));
+
+    const canvas = await html2canvas(pdfContainer, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      logging: false
+    });
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: 'a4'
+    });
+
+    const pageWidth = 210;
+    const pageHeight = 297;
+    const margin = 3; // Μειώθηκε από 5 σε 3
+    const contentWidth = pageWidth - 2 * margin;
+    const contentHeight = pageHeight - 2 * margin;
+
+    const imgWidth = contentWidth;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+    let finalWidth = imgWidth;
+    let finalHeight = imgHeight;
+    if (finalHeight > contentHeight) {
+      finalHeight = contentHeight;
+      finalWidth = (canvas.width * finalHeight) / canvas.height;
+    }
+
+    const x = margin + (contentWidth - finalWidth) / 2;
+    const y = margin;
+
+    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+    pdf.addImage(imgData, 'JPEG', x, y, finalWidth, finalHeight);
+
+    pdf.save(`Scholiko_Imerologio_${startYear}-${endYear}.pdf`);
+    showToast('✅ Το PDF δημιουργήθηκε επιτυχώς!');
+  } catch (err) {
+    console.error(err);
+    showToast('❌ Σφάλμα κατά τη δημιουργία PDF', true);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalText;
+  }
+}
+
+document.getElementById('exportBtn').addEventListener('click', exportToPDF);
+
+/* ===== Modal Logic ===== */
+const aboutBtn = document.getElementById('aboutBtn');
+const aboutModal = document.getElementById('aboutModal');
+const closeModalBtn = document.getElementById('closeModalBtn');
+
+aboutBtn.addEventListener('click', () => {
+  aboutModal.classList.add('active');
+});
+
+closeModalBtn.addEventListener('click', () => {
+  aboutModal.classList.remove('active');
+});
+
+// Κλείσιμο modal πατώντας έξω από αυτό (στο σκούρο φόντο)
+aboutModal.addEventListener('click', (e) => {
+  if (e.target === aboutModal) {
+    aboutModal.classList.remove('active');
+  }
+});
+
+// Κλείσιμο modal με το πλήκτρο Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && aboutModal.classList.contains('active')) {
+    aboutModal.classList.remove('active');
+  }
+});
+
+/* ===== Input Handling ===== */
+const input = document.getElementById('yearInput');
+const preview = document.getElementById('yearPreview');
+const errorMsg = document.getElementById('errorMsg');
+
+function validateAndRender() {
+  const value = input.value.trim();
+  if (!value) {
+    input.classList.remove('error');
+    preview.textContent = '';
+    errorMsg.textContent = '';
+    document.getElementById('summary').innerHTML = '';
+    document.getElementById('monthsGrid').innerHTML = '';
+    return;
+  }
+  
+  if (!/^\d{4}$/.test(value)) {
+    input.classList.add('error');
+    preview.textContent = '';
+    errorMsg.textContent = '⚠️ Πληκτρολόγησε 4 ψηφία (π.χ. 2026)';
+    return;
+  }
+  
+  const year = parseInt(value);
+  if (year < 2000 || year > 2100) {
+    input.classList.add('error');
+    preview.textContent = '';
+    errorMsg.textContent = '⚠️ Έτος εκτός εύρους (2000–2100)';
+    return;
+  }
+  
+  input.classList.remove('error');
+  errorMsg.textContent = '';
+  preview.textContent = `${year} – ${year + 1}`;
+  render(year);
+}
+
+input.addEventListener('input', (e) => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+  validateAndRender();
+});
+
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    validateAndRender();
+  }
+});
+
+const now = new Date();
+const currentYear = now.getFullYear();
+const currentMonth = now.getMonth();
+const currentDay = now.getDate();
+const afterJune15 = currentMonth > 5 || (currentMonth === 5 && currentDay > 15);
+const defaultYear = afterJune15 ? currentYear : currentYear - 1;
+input.value = defaultYear;
+validateAndRender();
+</script>
+</body>
+</html>
