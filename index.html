@@ -591,7 +591,7 @@
   <svg viewBox="0 0 24 24"><path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg>
 </button>
 
-<!-- About Modal -->
+<!-- About modal -->
 <div class="modal-overlay" id="aboutModal">
   <div class="modal-content">
     <div class="modal-title">Ημερολόγιο Σχολείων Ψυχικού</div>
@@ -599,7 +599,7 @@
     <!-- ========================================== -->
     <!-- ΕΔΩ ΑΛΛΑΖΕΙΣ ΤΗΝ ΕΚΔΟΣΗ ΤΗΣ ΕΦΑΡΜΟΓΗΣ (VERSION) -->
     <!-- ========================================== -->
-    <div class="modal-version">v.12</div>
+    <div class="modal-version">v.13</div>
     
     <div class="modal-divider"></div>
     
@@ -696,12 +696,12 @@ function buildConfig(startYear) {
   const holySpirit   = addDays(easter, 50);  // Αγίου Πνεύματος
 
   const holidays = [
-    { date: new Date(startYear, 9, 26), name: '26η Οκτ' },
+    { date: new Date(startYear, 9, 26), name: 'Αγ. Δημητρίου' },
     { date: new Date(startYear, 9, 28), name: '28η Οκτ' },
     { date: new Date(endYear, 2, 25),   name: '25η Μαρ' },
     { date: new Date(endYear, 4, 1),    name: 'Πρωτομ.' },
     { date: cleanMonday,                name: 'Καθ.Δευ' },
-    { date: holySpirit,                 name: 'Αγ.Πνεύ' },
+    { date: holySpirit,                 name: 'Αγ. Πνεύματος' },
   ];
 
   // Κανόνας 4: Διακοπές Χριστουγέννων (24/12 – 7/1) & Διακοπές Πάσχα (Μ. Δευτέρα για 2 εβδομάδες)
