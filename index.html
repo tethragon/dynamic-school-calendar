@@ -726,13 +726,13 @@
     <!-- ========================================== -->
     <!-- ΕΔΩ ΑΛΛΑΖΕΙΣ ΤΗΝ ΕΚΔΟΣΗ ΤΗΣ ΕΦΑΡΜΟΓΗΣ (VERSION) -->
     <!-- ========================================== -->
-    <div class="modal-version">v.14</div>
+    <div class="modal-version">v1.5</div>
     
     <div class="modal-divider"></div>
     
     <div class="modal-architect-label">PROGRAM ARCHITECT</div>
     <div class="modal-architect-name">GEORGE PETRAKIS</div>
-    <div class="modal-copyright">&copy; <span id="copyrightYear">2026</span> George Petrakis. All rights reserved.</div>
+    <div class="modal-copyright">&copy; 2026 George Petrakis. All rights reserved.</div>
     
     <button class="modal-close-btn" id="closeModalBtn">Κλείσιμο</button>
   </div>
@@ -1172,7 +1172,6 @@ const MAX_YEAR = 9999;
 
 const now = new Date();
 const currentYear = now.getFullYear();
-document.getElementById('copyrightYear').textContent = currentYear;
 const currentMonth = now.getMonth();
 const currentDay = now.getDate();
 const afterJune15 = currentMonth > 5 || (currentMonth === 5 && currentDay > 15);
