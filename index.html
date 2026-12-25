@@ -7,6 +7,14 @@
 <meta name="description" content="Διαδραστικό σχολικό ημερολόγιο Σχολείων Ψυχικού με υπολογισμό σχολικών ημερών, αργιών, διακοπών και εξαγωγή σε PDF.">
 <meta property="og:title" content="Σχολικό Ημερολόγιο - Ψυχικό">
 <meta property="og:description" content="Διαδραστικό σχολικό ημερολόγιο Σχολείων Ψυχικού με υπολογισμό σχολικών ημερών, αργιών, διακοπών και εξαγωγή σε PDF.">
+<meta name="theme-color" content="#667eea">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ημερολόγιο">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -921,25 +929,251 @@
     transition: color 0.2s;
   }
   .cfg-btn-reset:hover { color: #c53030; }
+
+  /* ===== PWA Install Button, Collapsible Guide & Offline Badge ===== */
+  .pwa-header-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    font-size: 0.84em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.32);
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+  .pwa-header-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(118, 75, 162, 0.45);
+  }
+  .pwa-header-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+  .pwa-header-btn.hidden { display: none; }
+
+  .about-modal-content {
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 34px 28px;
+  }
+  .pwa-accordion {
+    margin: 0 0 22px 0;
+    text-align: left;
+  }
+  .pwa-accordion-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 15px;
+    background: #f5f3ff;
+    border: 1.5px solid #ddd6fe;
+    border-radius: 14px;
+    color: #4a3f8f;
+    font-family: inherit;
+    font-size: 0.9em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .pwa-accordion-toggle:hover {
+    background: #ede9fe;
+    border-color: #a78bfa;
+  }
+  .pwa-accordion-chevron {
+    display: inline-block;
+    font-size: 0.95em;
+    transition: transform 0.25s ease;
+  }
+  .pwa-accordion-toggle[aria-expanded="true"] .pwa-accordion-chevron {
+    transform: rotate(180deg);
+  }
+  .pwa-accordion-panel {
+    margin-top: 10px;
+    background: #faf9ff;
+    border: 1.5px solid #e7e5ff;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .pwa-accordion-panel.hidden { display: none; }
+  .pwa-direct-install-btn {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #2f855a, #276749);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.88em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(47, 133, 90, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pwa-direct-install-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(47, 133, 90, 0.35);
+  }
+  .pwa-direct-install-btn.hidden { display: none; }
+  .pwa-installed-badge {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #f0fff4;
+    border: 1px solid #9ae6b4;
+    border-radius: 10px;
+    color: #276749;
+    font-size: 0.82em;
+    font-weight: 700;
+    text-align: center;
+  }
+  .pwa-installed-badge.hidden { display: none; }
+  .pwa-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: #ede9fe;
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .pwa-tab-btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #5b4bb7;
+    font-family: inherit;
+    font-size: 0.82em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pwa-tab-btn.active {
+    background: white;
+    color: #4a3f8f;
+    box-shadow: 0 2px 6px rgba(74, 63, 143, 0.14);
+  }
+  .pwa-guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .pwa-guide-list.hidden { display: none; }
+  .pwa-browser-item {
+    background: white;
+    border: 1px solid #e7e5ff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.8em;
+    line-height: 1.48;
+    color: #444;
+  }
+  .pwa-browser-name {
+    font-weight: 700;
+    color: #4a3f8f;
+    margin-bottom: 3px;
+    font-size: 1.03em;
+  }
+  .offline-pill {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #dd6b20;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 0.82em;
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgba(221, 107, 32, 0.35);
+    z-index: 9998;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .offline-pill.hidden { display: none; }
+  .offline-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+  }
 </style>
 </head>
 <body>
 
 <!-- About modal -->
 <div class="modal-overlay" id="aboutModal">
-  <div class="modal-content">
+  <div class="modal-content about-modal-content">
     <div class="modal-title">Ημερολόγιο Σχολείων Ψυχικού</div>
     
     <!-- ========================================== -->
     <!-- ΕΔΩ ΑΛΛΑΖΕΙΣ ΤΗΝ ΕΚΔΟΣΗ ΤΗΣ ΕΦΑΡΜΟΓΗΣ (VERSION) -->
     <!-- ========================================== -->
-    <div class="modal-version">v1.7</div>
+    <div class="modal-version">v1.8</div>
     
     <div class="modal-divider"></div>
     
     <div class="modal-architect-label">PROGRAM ARCHITECT</div>
     <div class="modal-architect-name">GEORGE PETRAKIS</div>
     <div class="modal-copyright">&copy; 2026 George Petrakis. All rights reserved.</div>
+
+    <!-- Πτυσσόμενες οδηγίες εγκατάστασης PWA -->
+    <div class="pwa-accordion">
+      <button type="button" class="pwa-accordion-toggle" id="installGuideToggle" aria-expanded="false" aria-controls="installGuidePanel">
+        <span>📲 Οδηγίες εγκατάστασης (App / PWA)</span>
+        <span class="pwa-accordion-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="pwa-accordion-panel hidden" id="installGuidePanel">
+        <button type="button" class="pwa-direct-install-btn hidden" id="modalInstallBtn">⬇️ Άμεση Εγκατάσταση Εφαρμογής</button>
+        <div class="pwa-installed-badge hidden" id="pwaInstalledBadge">✓ Η εφαρμογή είναι ήδη εγκατεστημένη</div>
+
+        <div class="pwa-tabs" role="tablist">
+          <button type="button" class="pwa-tab-btn active" id="tabDesktop" role="tab" aria-selected="true">💻 Desktop</button>
+          <button type="button" class="pwa-tab-btn" id="tabMobile" role="tab" aria-selected="false">📱 Κινητό</button>
+        </div>
+
+        <div class="pwa-guide-list" id="guideDesktop" role="tabpanel">
+          <div class="pwa-browser-item">
+            <div class="pwa-browser-name">Google Chrome</div>
+            Πάτησε το εικονίδιο εγκατάστασης (<strong>⊕ / ⬇</strong>) δεξιά στη γραμμή διευθύνσεων, ή άνοιξε το μενού <strong>⋮</strong> → <em>Μετάδοση, αποθήκευση &amp; κοινοποίηση</em> → <strong>Εγκατάσταση σελίδας ως εφαρμογής</strong>.
+          </div>
+          <div class="pwa-browser-item">
+            <div class="pwa-browser-name">Safari (macOS)</div>
+            Από την επάνω γραμμή μενού πάτησε <strong>Αρχείο (File)</strong> → <strong>Προσθήκη στο Dock (Add to Dock)</strong> και επιβεβαίωσε με <strong>Προσθήκη</strong> (macOS Sonoma 14+).
+          </div>
+          <div class="pwa-browser-item">
+            <div class="pwa-browser-name">Mozilla Firefox</div>
+            Ο Firefox σε desktop δεν υποστηρίζει εγγενή εγκατάσταση PWA. Για γρήγορη πρόσβαση αποθήκευσε τη σελίδα στους σελιδοδείκτες (<strong>Ctrl+D</strong> / <strong>⌘+D</strong>) ή σύρε τη διεύθυνση στην επιφάνεια εργασίας.
+          </div>
+        </div>
+
+        <div class="pwa-guide-list hidden" id="guideMobile" role="tabpanel">
+          <div class="pwa-browser-item">
+            <div class="pwa-browser-name">Google Chrome (Android)</div>
+            Πάτησε το μενού <strong>⋮</strong> επάνω δεξιά → <strong>Προσθήκη στην αρχική οθόνη</strong> → <strong>Εγκατάσταση</strong>.
+          </div>
+          <div class="pwa-browser-item">
+            <div class="pwa-browser-name">Safari (iPhone / iPad)</div>
+            Πάτησε το κουμπί <strong>Κοινοποίηση (Share)</strong> στο κάτω μέρος → <strong>Προσθήκη στην Οθόνη Αφετηρίας</strong> → <strong>Προσθήκη</strong>.
+          </div>
+          <div class="pwa-browser-item">
+            <div class="pwa-browser-name">Mozilla Firefox (Android)</div>
+            Πάτησε το μενού <strong>⋮</strong> → <strong>Εγκατάσταση</strong> (ή <em>Προσθήκη στην αρχική οθόνη</em>). <em>Σε iPhone/iPad η εγκατάσταση γίνεται μέσω Safari.</em>
+          </div>
+        </div>
+      </div>
+    </div>
     
     <button class="modal-close-btn" id="closeModalBtn">Κλείσιμο</button>
   </div>
@@ -1028,6 +1262,10 @@
     <div class="header-title-row">
       <h1>📚 Σχολικό Ημερολόγιο</h1>
       <div class="header-actions">
+        <button type="button" class="pwa-header-btn hidden" id="pwaInstallBtn" title="Εγκατάσταση εφαρμογής στη συσκευή" aria-label="Εγκατάσταση εφαρμογής">
+          <svg viewBox="0 0 24 24"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+          <span>Εγκατάσταση</span>
+        </button>
         <button type="button" class="settings-btn" id="settingsBtn" title="Ρυθμίσεις Σχολείου & Πολιούχου" aria-label="Ρυθμίσεις Σχολείου και Πολιούχου">
           <svg viewBox="0 0 24 24"><path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/></svg>
         </button>
@@ -2080,6 +2318,97 @@ input.value = defaultYear;
 if (validateAndRender()) {
   scrollToToday(160);
 }
+
+/* ===== PWA Install Prompt, Guide Accordion & Offline Status ===== */
+const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+const modalInstallBtn = document.getElementById('modalInstallBtn');
+const pwaInstalledBadge = document.getElementById('pwaInstalledBadge');
+const installGuideToggle = document.getElementById('installGuideToggle');
+const installGuidePanel = document.getElementById('installGuidePanel');
+const tabDesktop = document.getElementById('tabDesktop');
+const tabMobile = document.getElementById('tabMobile');
+const guideDesktop = document.getElementById('guideDesktop');
+const guideMobile = document.getElementById('guideMobile');
+const offlinePill = document.getElementById('offlinePill');
+
+let deferredInstallPrompt = null;
+
+function isStandaloneMode() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+
+function updatePwaInstallUI() {
+  const installed = isStandaloneMode();
+  const canPrompt = Boolean(deferredInstallPrompt) && !installed;
+  pwaInstallBtn.classList.toggle('hidden', !canPrompt);
+  modalInstallBtn.classList.toggle('hidden', !canPrompt);
+  pwaInstalledBadge.classList.toggle('hidden', !installed);
+}
+
+async function triggerPwaInstall() {
+  if (!deferredInstallPrompt) return;
+  await deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  if (outcome === 'accepted') {
+    deferredInstallPrompt = null;
+    updatePwaInstallUI();
+    showToast('✅ Η εφαρμογή εγκαταστάθηκε!');
+  }
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  updatePwaInstallUI();
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  updatePwaInstallUI();
+});
+
+pwaInstallBtn.addEventListener('click', triggerPwaInstall);
+modalInstallBtn.addEventListener('click', triggerPwaInstall);
+
+installGuideToggle.addEventListener('click', () => {
+  const isOpen = installGuideToggle.getAttribute('aria-expanded') === 'true';
+  installGuideToggle.setAttribute('aria-expanded', String(!isOpen));
+  installGuidePanel.classList.toggle('hidden', isOpen);
+});
+
+function setGuidePlatform(platform) {
+  const isMob = platform === 'mobile';
+  tabDesktop.classList.toggle('active', !isMob);
+  tabDesktop.setAttribute('aria-selected', String(!isMob));
+  tabMobile.classList.toggle('active', isMob);
+  tabMobile.setAttribute('aria-selected', String(isMob));
+  guideDesktop.classList.toggle('hidden', isMob);
+  guideMobile.classList.toggle('hidden', !isMob);
+}
+
+tabDesktop.addEventListener('click', () => setGuidePlatform('desktop'));
+tabMobile.addEventListener('click', () => setGuidePlatform('mobile'));
+
+// Προεπιλογή καρτέλας ανάλογα με τη συσκευή
+if (/android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent)) {
+  setGuidePlatform('mobile');
+}
+
+function updateOnlineUI() {
+  if (offlinePill) offlinePill.classList.toggle('hidden', navigator.onLine);
+}
+
+window.addEventListener('online', updateOnlineUI);
+window.addEventListener('offline', updateOnlineUI);
+
+updatePwaInstallUI();
+updateOnlineUI();
 </script>
+
+<!-- Offline indicator -->
+<div class="offline-pill hidden" id="offlinePill" role="status" aria-live="polite">
+  <span class="offline-dot"></span>
+  <span>Εκτός σύνδεσης (Offline)</span>
+</div>
 </body>
 </html>
