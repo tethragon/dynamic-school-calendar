@@ -208,6 +208,21 @@
     font-weight: 700;
     color: #4a3f8f;
     word-break: break-word;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .stat-remaining {
+    font-size: 0.46em;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(102, 126, 234, 0.14);
+    color: #5b4bb7;
+    white-space: nowrap;
+    line-height: 1.2;
   }
   .stat-label {
     color: #666;
@@ -240,6 +255,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     margin-bottom: 20px;
     padding-bottom: 15px;
     border-bottom: 3px solid #e0e7ff;
@@ -252,10 +268,20 @@
   .month-total {
     background: linear-gradient(135deg, #667eea, #764ba2);
     color: white;
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 20px;
     font-weight: 700;
-    font-size: 0.95em;
+    font-size: 0.92em;
+    text-align: center;
+    line-height: 1.25;
+    flex-shrink: 0;
+  }
+  .month-remaining {
+    display: block;
+    font-size: 0.76em;
+    font-weight: 600;
+    opacity: 0.92;
+    margin-top: 2px;
   }
 
   .calendar {
@@ -593,8 +619,14 @@
     to { transform: translateX(0); opacity: 1; }
   }
 
-  /* ===== About Button & Modal ===== */
-  .about-btn {
+  /* ===== Header Action Buttons & Modals ===== */
+  .header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .about-btn,
+  .settings-btn {
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -608,19 +640,22 @@
     flex-shrink: 0;
     transition: all 0.25s ease;
   }
-  .about-btn:hover {
+  .about-btn:hover,
+  .settings-btn:hover {
     background: linear-gradient(135deg, #667eea, #764ba2);
     border-color: transparent;
     transform: scale(1.08);
     box-shadow: 0 4px 14px rgba(118, 75, 162, 0.35);
   }
-  .about-btn svg {
+  .about-btn svg,
+  .settings-btn svg {
     width: 20px;
     height: 20px;
     fill: #764ba2;
     transition: fill 0.25s ease;
   }
-  .about-btn:hover svg {
+  .about-btn:hover svg,
+  .settings-btn:hover svg {
     fill: white;
   }
 
@@ -714,6 +749,178 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(118, 75, 162, 0.45);
   }
+
+  /* ===== Settings Modal ===== */
+  .settings-modal-content {
+    max-width: 490px;
+    width: 92%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px 28px;
+    text-align: left;
+  }
+  .settings-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e0e7ff;
+  }
+  .settings-modal-header .modal-title {
+    margin-bottom: 0;
+    font-size: 1.25em;
+  }
+  .modal-x-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #f5f3ff;
+    color: #4a3f8f;
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .modal-x-btn:hover {
+    background: #e0e7ff;
+    color: #2d2563;
+  }
+  .cfg-group {
+    margin-bottom: 14px;
+  }
+  .cfg-label {
+    display: block;
+    font-size: 0.84em;
+    font-weight: 700;
+    color: #4a3f8f;
+    margin-bottom: 6px;
+  }
+  .cfg-input,
+  .cfg-select {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 0.95em;
+    font-family: inherit;
+    color: #333;
+    background: #fafafa;
+    border: 1.5px solid #d6d3f8;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .cfg-input:focus,
+  .cfg-select:focus {
+    background: white;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.16);
+  }
+  .cfg-section {
+    background: #f8f7ff;
+    border: 1.5px solid #e7e5ff;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .cfg-section-title {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: #4a3f8f;
+    margin-bottom: 10px;
+  }
+  .cfg-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .cfg-row-date {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 10px;
+  }
+  .cfg-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88em;
+    font-weight: 700;
+    color: #4a3f8f;
+    cursor: pointer;
+    user-select: none;
+  }
+  .cfg-checkbox-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: #667eea;
+    cursor: pointer;
+  }
+  .cfg-hidden { display: none; }
+  .cfg-note {
+    font-size: 0.78em;
+    color: #6b6399;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1.5px solid #e0e7ff;
+  }
+  .cfg-btn-primary {
+    flex: 1 1 140px;
+    padding: 11px 18px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.94em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(118, 75, 162, 0.28);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cfg-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(118, 75, 162, 0.4);
+  }
+  .cfg-btn-secondary {
+    flex: 1 1 140px;
+    padding: 10px 14px;
+    background: #f5f3ff;
+    color: #4a3f8f;
+    border: 1.5px solid #c4b5fd;
+    border-radius: 50px;
+    font-size: 0.9em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cfg-btn-secondary:hover {
+    background: #e0e7ff;
+    border-color: #667eea;
+  }
+  .cfg-btn-reset {
+    width: 100%;
+    padding: 7px 12px;
+    background: transparent;
+    color: #777;
+    border: none;
+    font-size: 0.82em;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s;
+  }
+  .cfg-btn-reset:hover { color: #c53030; }
 </style>
 </head>
 <body>
@@ -726,7 +933,7 @@
     <!-- ========================================== -->
     <!-- ΕΔΩ ΑΛΛΑΖΕΙΣ ΤΗΝ ΕΚΔΟΣΗ ΤΗΣ ΕΦΑΡΜΟΓΗΣ (VERSION) -->
     <!-- ========================================== -->
-    <div class="modal-version">v1.5</div>
+    <div class="modal-version">v1.7</div>
     
     <div class="modal-divider"></div>
     
@@ -738,15 +945,98 @@
   </div>
 </div>
 
+<!-- Settings modal -->
+<div class="modal-overlay" id="settingsModal">
+  <div class="modal-content settings-modal-content">
+    <div class="settings-modal-header">
+      <div class="modal-title">⚙️ Ρυθμίσεις Σχολείου</div>
+      <button type="button" class="modal-x-btn" id="closeSettingsBtn" aria-label="Κλείσιμο ρυθμίσεων">&times;</button>
+    </div>
+
+    <div class="cfg-group">
+      <label class="cfg-label" for="cfgPreset">Πόλη / Περιοχή (Έτοιμες προεπιλογές)</label>
+      <select id="cfgPreset" class="cfg-select"></select>
+    </div>
+
+    <div class="cfg-group">
+      <label class="cfg-label" for="cfgSubtitle">Όνομα Σχολείου / Πόλης (εμφανίζεται και στο PDF)</label>
+      <input type="text" id="cfgSubtitle" class="cfg-input" maxlength="80" placeholder="π.χ. 3ο Δημοτικό Πάτρας">
+    </div>
+
+    <div class="cfg-section">
+      <div class="cfg-section-title">⛪ Πολιούχος (Τοπική Αργία)</div>
+      <div class="cfg-group">
+        <label class="cfg-label" for="cfgPatronType">Τύπος εορτής</label>
+        <select id="cfgPatronType" class="cfg-select">
+          <option value="fixed">Σταθερή ημερομηνία</option>
+          <option value="st_george">Αγ. Γεωργίου (23 Απρ. ή Δευτ. του Πάσχα)</option>
+          <option value="zoodochos">Ζωοδόχου Πηγής (Παρ. Διακαινησίμου)</option>
+          <option value="ascension">Αναλήψεως (Πάσχα + 39 ημέρες)</option>
+          <option value="none">Χωρίς Πολιούχο</option>
+        </select>
+      </div>
+      <div class="cfg-group" id="cfgPatronNameWrap">
+        <label class="cfg-label" for="cfgPatronName">Ετικέτα στο ημερολόγιο</label>
+        <input type="text" id="cfgPatronName" class="cfg-input" maxlength="24" placeholder="π.χ. Αγ. Δημητρίου">
+      </div>
+      <div class="cfg-row-date" id="cfgPatronDateWrap">
+        <div>
+          <label class="cfg-label" for="cfgPatronDay">Ημέρα</label>
+          <select id="cfgPatronDay" class="cfg-select"></select>
+        </div>
+        <div>
+          <label class="cfg-label" for="cfgPatronMonth">Μήνας</label>
+          <select id="cfgPatronMonth" class="cfg-select"></select>
+        </div>
+      </div>
+      <div class="cfg-note" id="cfgPatronNote"></div>
+    </div>
+
+    <div class="cfg-section">
+      <label class="cfg-checkbox-label">
+        <input type="checkbox" id="cfgLocalEnabled">
+        <span>Προσθήκη 2ης τοπικής αργίας (π.χ. Απελευθέρωση πόλης)</span>
+      </label>
+      <div id="cfgLocalFields" class="cfg-hidden" style="margin-top: 12px;">
+        <div class="cfg-group">
+          <label class="cfg-label" for="cfgLocalName">Ετικέτα 2ης αργίας</label>
+          <input type="text" id="cfgLocalName" class="cfg-input" maxlength="24" placeholder="π.χ. Απελευθέρωση">
+        </div>
+        <div class="cfg-row-date">
+          <div>
+            <label class="cfg-label" for="cfgLocalDay">Ημέρα</label>
+            <select id="cfgLocalDay" class="cfg-select"></select>
+          </div>
+          <div>
+            <label class="cfg-label" for="cfgLocalMonth">Μήνας</label>
+            <select id="cfgLocalMonth" class="cfg-select"></select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-actions">
+      <button type="button" class="cfg-btn-primary" id="saveSettingsBtn">Αποθήκευση</button>
+      <button type="button" class="cfg-btn-secondary" id="shareSettingsBtn" title="Αντιγραφή συνδέσμου με αυτές τις ρυθμίσεις">🔗 Αντιγραφή Link</button>
+      <button type="button" class="cfg-btn-reset" id="resetSettingsBtn">Επαναφορά προεπιλογών (Ψυχικό)</button>
+    </div>
+  </div>
+</div>
+
 <div class="container">
   <header>
     <div class="header-title-row">
       <h1>📚 Σχολικό Ημερολόγιο</h1>
-      <button type="button" class="about-btn" id="aboutBtn" title="Πληροφορίες" aria-label="Πληροφορίες εφαρμογής">
-        <svg viewBox="0 0 24 24"><path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="settings-btn" id="settingsBtn" title="Ρυθμίσεις Σχολείου & Πολιούχου" aria-label="Ρυθμίσεις Σχολείου και Πολιούχου">
+          <svg viewBox="0 0 24 24"><path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/></svg>
+        </button>
+        <button type="button" class="about-btn" id="aboutBtn" title="Πληροφορίες" aria-label="Πληροφορίες εφαρμογής">
+          <svg viewBox="0 0 24 24"><path d="M13,9H11V7H13M13,17H11V11H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/></svg>
+        </button>
+      </div>
     </div>
-    <p class="subtitle">Σχολείο Ψυχικού — Αθήνα</p>
+    <p class="subtitle" id="headerSubtitle">Σχολείο Ψυχικού — Αθήνα</p>
     <div class="header-controls">
       <div class="selector">
         <label for="yearInput">Σχολική Χρονιά:</label>
@@ -789,6 +1079,230 @@
 
 <script>
 const dayNames = ['Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ', 'Κυρ'];
+const monthNamesEl = [
+  'Ιανουάριος', 'Φεβρουάριος', 'Μάρτιος', 'Απρίλιος', 'Μάιος', 'Ιούνιος',
+  'Ιούλιος', 'Αύγουστος', 'Σεπτέμβριος', 'Οκτώβριος', 'Νοέμβριος', 'Δεκέμβριος'
+];
+
+const SETTINGS_STORAGE_KEY = 'school_calendar_settings_v1';
+
+const CITY_PRESETS = {
+  psychiko: {
+    label: 'Ψυχικό (Αττική)',
+    subtitle: 'Σχολείο Ψυχικού — Αθήνα',
+    patronType: 'fixed', patronName: 'Αγ. Δημητρίου', patronDay: 26, patronMonth: 10,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  ekali: {
+    label: 'Εκάλη (Δήμος Κηφισιάς)',
+    subtitle: 'Σχολείο Εκάλης — Αθήνα',
+    patronType: 'fixed', patronName: 'Αγ. Δημητρίου', patronDay: 26, patronMonth: 10,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  athens: {
+    label: 'Αθήνα (Δήμος Αθηναίων)',
+    subtitle: 'Σχολείο Δήμου Αθηναίων',
+    patronType: 'fixed', patronName: 'Αγ. Διονυσίου', patronDay: 3, patronMonth: 10,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  piraeus: {
+    label: 'Πειραιάς',
+    subtitle: 'Σχολείο Πειραιά',
+    patronType: 'fixed', patronName: 'Αγ. Σπυρίδωνα', patronDay: 12, patronMonth: 12,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  thessaloniki: {
+    label: 'Θεσσαλονίκη',
+    subtitle: 'Σχολείο Θεσσαλονίκης',
+    patronType: 'fixed', patronName: 'Αγ. Δημητρίου', patronDay: 26, patronMonth: 10,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  patras: {
+    label: 'Πάτρα',
+    subtitle: 'Σχολείο Πάτρας',
+    patronType: 'fixed', patronName: 'Αγ. Ανδρέα', patronDay: 30, patronMonth: 11,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  heraklion: {
+    label: 'Ηράκλειο Κρήτης',
+    subtitle: 'Σχολείο Ηρακλείου — Κρήτη',
+    patronType: 'fixed', patronName: 'Αγ. Μηνά', patronDay: 11, patronMonth: 11,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  chania: {
+    label: 'Χανιά',
+    subtitle: 'Σχολείο Χανίων — Κρήτη',
+    patronType: 'fixed', patronName: 'Εισόδια Θεοτ.', patronDay: 21, patronMonth: 11,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  larissa: {
+    label: 'Λάρισα',
+    subtitle: 'Σχολείο Λάρισας',
+    patronType: 'fixed', patronName: 'Αγ. Αχιλλίου', patronDay: 15, patronMonth: 5,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  volos: {
+    label: 'Βόλος',
+    subtitle: 'Σχολείο Βόλου',
+    patronType: 'fixed', patronName: 'Αγ. Νικολάου', patronDay: 6, patronMonth: 12,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  ioannina: {
+    label: 'Ιωάννινα',
+    subtitle: 'Σχολείο Ιωαννίνων',
+    patronType: 'fixed', patronName: 'Αγ. Γεωργίου', patronDay: 17, patronMonth: 1,
+    localHolidayEnabled: true, localHolidayName: 'Απελευθέρωση', localHolidayDay: 21, localHolidayMonth: 2
+  },
+  rhodes: {
+    label: 'Ρόδος (Δωδεκάνησα)',
+    subtitle: 'Σχολείο Ρόδου — Δωδεκάνησα',
+    patronType: 'fixed', patronName: 'Αγ. Κων/νου', patronDay: 21, patronMonth: 5,
+    localHolidayEnabled: true, localHolidayName: 'Ενσωμάτωση', localHolidayDay: 7, localHolidayMonth: 3
+  },
+  corfu: {
+    label: 'Κέρκυρα (Επτάνησα)',
+    subtitle: 'Σχολείο Κέρκυρας',
+    patronType: 'fixed', patronName: 'Αγ. Σπυρίδωνα', patronDay: 12, patronMonth: 12,
+    localHolidayEnabled: true, localHolidayName: 'Ένωση Επτ.', localHolidayDay: 21, localHolidayMonth: 5
+  },
+  trikala: {
+    label: 'Τρίκαλα',
+    subtitle: 'Σχολείο Τρικάλων',
+    patronType: 'fixed', patronName: 'Αγ. Βησσαρίωνα', patronDay: 15, patronMonth: 9,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  kalamata: {
+    label: 'Καλαμάτα',
+    subtitle: 'Σχολείο Καλαμάτας',
+    patronType: 'fixed', patronName: 'Υπαπαντή', patronDay: 2, patronMonth: 2,
+    localHolidayEnabled: true, localHolidayName: 'Απελευθέρωση', localHolidayDay: 23, localHolidayMonth: 3
+  },
+  alexandroupoli: {
+    label: 'Αλεξανδρούπολη',
+    subtitle: 'Σχολείο Αλεξανδρούπολης',
+    patronType: 'fixed', patronName: 'Αγ. Νικολάου', patronDay: 6, patronMonth: 12,
+    localHolidayEnabled: true, localHolidayName: 'Απελευθέρωση', localHolidayDay: 14, localHolidayMonth: 5
+  },
+  lamia: {
+    label: 'Λαμία',
+    subtitle: 'Σχολείο Λαμίας',
+    patronType: 'fixed', patronName: 'Αγ. Λουκά', patronDay: 18, patronMonth: 10,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  agrinio: {
+    label: 'Αγρίνιο',
+    subtitle: 'Σχολείο Αγρινίου',
+    patronType: 'fixed', patronName: 'Αγ. Χριστοφόρου', patronDay: 9, patronMonth: 5,
+    localHolidayEnabled: false, localHolidayName: '', localHolidayDay: 1, localHolidayMonth: 1
+  },
+  custom: {
+    label: 'Προσαρμοσμένο (Άλλη πόλη / Σχολείο)'
+  }
+};
+
+const DEFAULT_SETTINGS = {
+  preset: 'psychiko',
+  subtitle: CITY_PRESETS.psychiko.subtitle,
+  patronType: CITY_PRESETS.psychiko.patronType,
+  patronName: CITY_PRESETS.psychiko.patronName,
+  patronDay: CITY_PRESETS.psychiko.patronDay,
+  patronMonth: CITY_PRESETS.psychiko.patronMonth,
+  localHolidayEnabled: false,
+  localHolidayName: '',
+  localHolidayDay: 1,
+  localHolidayMonth: 1
+};
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function clampInt(val, min, max, fallback) {
+  const n = parseInt(val, 10);
+  return Number.isInteger(n) && n >= min && n <= max ? n : fallback;
+}
+
+function normalizeSettings(raw) {
+  const validTypes = ['fixed', 'st_george', 'zoodochos', 'ascension', 'none'];
+  const presetKey = raw && typeof raw.preset === 'string' && CITY_PRESETS[raw.preset] ? raw.preset : 'custom';
+  const base = presetKey !== 'custom' ? { preset: presetKey, ...CITY_PRESETS[presetKey] } : { ...DEFAULT_SETTINGS, preset: 'custom' };
+  return {
+    preset: presetKey,
+    subtitle: typeof raw?.subtitle === 'string' && raw.subtitle.trim() ? raw.subtitle.trim().slice(0, 80) : base.subtitle,
+    patronType: validTypes.includes(raw?.patronType) ? raw.patronType : base.patronType,
+    patronName: typeof raw?.patronName === 'string' ? raw.patronName.trim().slice(0, 24) : base.patronName,
+    patronDay: clampInt(raw?.patronDay, 1, 31, base.patronDay),
+    patronMonth: clampInt(raw?.patronMonth, 1, 12, base.patronMonth),
+    localHolidayEnabled: Boolean(raw?.localHolidayEnabled),
+    localHolidayName: typeof raw?.localHolidayName === 'string' ? raw.localHolidayName.trim().slice(0, 24) : '',
+    localHolidayDay: clampInt(raw?.localHolidayDay, 1, 31, 1),
+    localHolidayMonth: clampInt(raw?.localHolidayMonth, 1, 12, 1)
+  };
+}
+
+function loadSettingsFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const hasCustomParams = ['preset', 'school', 'pt', 'pn', 'pd', 'pm', 'lhn', 'lhd', 'lhm'].some(k => params.has(k));
+    if (!hasCustomParams) return null;
+
+    const presetParam = params.get('preset');
+    const base = presetParam && CITY_PRESETS[presetParam] && presetParam !== 'custom'
+      ? { preset: presetParam, ...CITY_PRESETS[presetParam] }
+      : { ...DEFAULT_SETTINGS, preset: 'custom' };
+
+    if (params.has('school')) base.subtitle = params.get('school');
+    if (params.has('pt')) base.patronType = params.get('pt');
+    if (params.has('pn')) base.patronName = params.get('pn');
+    if (params.has('pd')) base.patronDay = params.get('pd');
+    if (params.has('pm')) base.patronMonth = params.get('pm');
+    if (params.has('lhn')) {
+      base.localHolidayName = params.get('lhn');
+      base.localHolidayEnabled = Boolean(base.localHolidayName.trim());
+    }
+    if (params.has('lhd')) base.localHolidayDay = params.get('lhd');
+    if (params.has('lhm')) base.localHolidayMonth = params.get('lhm');
+
+    return normalizeSettings(base);
+  } catch {
+    return null;
+  }
+}
+
+function loadSettingsFromStorage() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+    if (!raw) return null;
+    return normalizeSettings(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
+function saveSettingsToStorage(settings) {
+  try {
+    localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+  } catch {}
+}
+
+function clearSettingsStorage() {
+  try {
+    localStorage.removeItem(SETTINGS_STORAGE_KEY);
+  } catch {}
+}
+
+const urlInitialSettings = loadSettingsFromUrl();
+let appSettings = urlInitialSettings || loadSettingsFromStorage() || { ...DEFAULT_SETTINGS };
+
+function applyHeaderSubtitle() {
+  const el = document.getElementById('headerSubtitle');
+  if (el) el.textContent = appSettings.subtitle;
+}
 
 function getOrthodoxEaster(year) {
   const a = year % 4;
@@ -818,6 +1332,29 @@ function isWeekend(d) { const w = d.getDay(); return w === 0 || w === 6; }
 function fmtDate(d) { return d.toLocaleDateString('el-GR', { day:'2-digit', month:'2-digit', year:'numeric' }); }
 function getDayOfWeek(d) { return d.getDay() === 0 ? 6 : d.getDay() - 1; }
 
+function makeSchoolYearDate(startYear, endYear, month1to12, day) {
+  const targetYear = month1to12 >= 9 ? startYear : endYear;
+  const maxDay = new Date(targetYear, month1to12, 0).getDate();
+  return new Date(targetYear, month1to12 - 1, Math.min(day, maxDay));
+}
+
+function resolvePatronHoliday(startYear, endYear, easter, settings) {
+  if (settings.patronType === 'none') return null;
+  if (settings.patronType === 'st_george') {
+    const april23 = new Date(endYear, 3, 23);
+    const date = easter >= april23 ? addDays(easter, 1) : april23;
+    return { date, name: settings.patronName || 'Αγ. Γεωργίου' };
+  }
+  if (settings.patronType === 'zoodochos') {
+    return { date: addDays(easter, 5), name: settings.patronName || 'Ζωοδ. Πηγή' };
+  }
+  if (settings.patronType === 'ascension') {
+    return { date: addDays(easter, 39), name: settings.patronName || 'Αναλήψεως' };
+  }
+  const date = makeSchoolYearDate(startYear, endYear, settings.patronMonth, settings.patronDay);
+  return { date, name: settings.patronName || 'Πολιούχος' };
+}
+
 
 /* ====================================================================== */
 /* ===== ΚΑΝΟΝΕΣ ΥΠΟΛΟΓΙΣΜΟΥ ΗΜΕΡΟΛΟΓΙΟΥ (ΕΔΩ ΠΡΟΣΑΡΜΟΖΟΝΤΑΙ ΟΙ ΗΜΕΡΟΜΗΝΙΕΣ) ===== */
@@ -839,13 +1376,24 @@ function buildConfig(startYear) {
   const holySpirit   = addDays(easter, 50);  // Αγίου Πνεύματος
 
   const holidays = [
-    { date: new Date(startYear, 9, 26), name: 'Αγ. Δημητρίου' },
     { date: new Date(startYear, 9, 28), name: '28η Οκτ' },
     { date: new Date(endYear, 2, 25),   name: '25η Μαρ' },
     { date: new Date(endYear, 4, 1),    name: 'Πρωτομ.' },
     { date: cleanMonday,                name: 'Καθ.Δευ' },
     { date: holySpirit,                 name: 'Αγ. Πνεύματος' },
   ];
+
+  // Τοπική Αργία 1: Πολιούχος (σταθερός ή κινητός)
+  const patronHoliday = resolvePatronHoliday(startYear, endYear, easter, appSettings);
+  if (patronHoliday) holidays.unshift(patronHoliday);
+
+  // Τοπική Αργία 2 (προαιρετική, π.χ. Απελευθέρωση πόλης)
+  if (appSettings.localHolidayEnabled && appSettings.localHolidayName) {
+    holidays.push({
+      date: makeSchoolYearDate(startYear, endYear, appSettings.localHolidayMonth, appSettings.localHolidayDay),
+      name: appSettings.localHolidayName
+    });
+  }
 
   // Κανόνας 4: Διακοπές Χριστουγέννων (24/12 – 7/1) & Διακοπές Πάσχα (Μ. Δευτέρα για 2 εβδομάδες)
   const vacations = [
@@ -922,14 +1470,33 @@ function computeMonthData(startYear, endYear, cfg) {
   return { totalDays, results };
 }
 
+function isSchoolDayType(type) {
+  return type === 'school-day' || type === 'inauguration' || type === 'last-day';
+}
+
 function render(startYear) {
   const endYear = startYear + 1;
   const cfg = buildConfig(startYear);
   const { totalDays, results } = computeMonthData(startYear, endYear, cfg);
 
+  const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const isActiveSchoolYear = todayStart >= cfg.inauguration && todayStart <= cfg.lastSchoolDay;
+
+  let remainingTotalHtml = '';
+  if (isActiveSchoolYear) {
+    const remainingTotalDays = results.reduce((sum, r) => (
+      sum + r.calendarDays.filter(d => d.date && d.date >= todayStart && isSchoolDayType(d.type)).length
+    ), 0);
+    const remainingTitle = remainingTotalDays === 1
+      ? 'Απομένει 1 σχολική ημέρα'
+      : `Απομένουν ${remainingTotalDays} σχολικές ημέρες`;
+    remainingTotalHtml = `<span class="stat-remaining" title="${remainingTitle}">${remainingTotalDays} υπόλ.</span>`;
+  }
+
   document.getElementById('summary').innerHTML = `
     <div class="stat">
-      <div class="stat-value">${totalDays}</div>
+      <div class="stat-value"><span>${totalDays}</span>${remainingTotalHtml}</div>
       <div class="stat-label">Συνολικές Σχολικές Ημέρες</div>
     </div>
     <div class="stat">
@@ -946,15 +1513,23 @@ function render(startYear) {
     </div>
   `;
 
-  const today = new Date();
-
   document.getElementById('monthsGrid').innerHTML = results.map(r => {
     const hasToday = r.calendarDays.some(d => d.date && sameDay(d.date, today));
+    let monthRemainingHtml = '';
+    if (hasToday && r.schoolDays > 0) {
+      const remainingMonthDays = r.calendarDays.filter(
+        d => d.date && d.date >= todayStart && isSchoolDayType(d.type)
+      ).length;
+      const monthRemText = remainingMonthDays === 0
+        ? 'ολοκληρώθηκαν'
+        : (remainingMonthDays === 1 ? 'απομένει 1' : `απομένουν ${remainingMonthDays}`);
+      monthRemainingHtml = `<span class="month-remaining">${monthRemText}</span>`;
+    }
     let html = `
       <div class="month-card${hasToday ? ' current-month' : ''}">
         <div class="month-header">
           <div class="month-name">${r.label}</div>
-          <div class="month-total">${r.schoolDays} σχολικές μέρες</div>
+          <div class="month-total"><span>${r.schoolDays} σχολικές μέρες</span>${monthRemainingHtml}</div>
         </div>
         <table class="calendar">
           <thead>
@@ -970,7 +1545,7 @@ function render(startYear) {
         const isToday = Boolean(dayInfo.date && sameDay(dayInfo.date, today));
         const cellClass = dayInfo.type + (isToday ? ' today' : '');
         const todayBadge = isToday ? '<span class="today-badge">ΣΗΜΕΡΑ</span>' : '';
-        const eventLabel = dayInfo.label ? `<span class="day-event">${dayInfo.label}</span>` : '';
+        const eventLabel = dayInfo.label ? `<span class="day-event">${escapeHtml(dayInfo.label)}</span>` : '';
         const titleText = dayInfo.date ? (isToday ? `Σήμερα — ${fmtDate(dayInfo.date)}` : fmtDate(dayInfo.date)) : '';
         html += `<td${isToday ? ' id="todayCell"' : ''} class="${cellClass}" title="${titleText}">
           ${todayBadge}
@@ -1000,7 +1575,7 @@ function buildPdfHtml(startYear, endYear, cfg, totalDays, results) {
       for (let j = 0; j < 7; j++) {
         const dayInfo = r.calendarDays[i + j] || { type: 'empty', day: '', label: '' };
         // Αντικαθιστούμε το αόρατο soft hyphen με ορατή παύλα και <br> για το PDF
-        const safePdfLabel = dayInfo.label ? dayInfo.label.replace('\u00AD', '-<br>') : '';
+        const safePdfLabel = dayInfo.label ? escapeHtml(dayInfo.label).replace('\u00AD', '-<br>') : '';
         const eventLabel = safePdfLabel ? `<span class="pdf-event">${safePdfLabel}</span>` : '';
         rows += `<td class="${dayInfo.type}">${dayInfo.day}${eventLabel}</td>`;
       }
@@ -1032,7 +1607,7 @@ function buildPdfHtml(startYear, endYear, cfg, totalDays, results) {
 
   return `
     <div class="pdf-title">📚 Σχολικό Ημερολόγιο ${startYear}–${endYear}</div>
-    <div class="pdf-subtitle">Σχολείο Ψυχικού — Αθήνα</div>
+    <div class="pdf-subtitle">${escapeHtml(appSettings.subtitle)}</div>
     <div class="pdf-summary">
       <div class="pdf-stat">
         <div class="pdf-stat-value">${totalDays}</div>
@@ -1132,7 +1707,7 @@ async function exportToPDF() {
 
 document.getElementById('exportBtn').addEventListener('click', exportToPDF);
 
-/* ===== Modal Logic ===== */
+/* ===== Modal Logic (About & Settings) ===== */
 const aboutBtn = document.getElementById('aboutBtn');
 const aboutModal = document.getElementById('aboutModal');
 const closeModalBtn = document.getElementById('closeModalBtn');
@@ -1145,17 +1720,222 @@ closeModalBtn.addEventListener('click', () => {
   aboutModal.classList.remove('active');
 });
 
-// Κλείσιμο modal πατώντας έξω από αυτό (στο σκούρο φόντο)
 aboutModal.addEventListener('click', (e) => {
   if (e.target === aboutModal) {
     aboutModal.classList.remove('active');
   }
 });
 
-// Κλείσιμο modal με το πλήκτρο Escape
+/* ===== Settings Modal Logic ===== */
+const settingsBtn = document.getElementById('settingsBtn');
+const settingsModal = document.getElementById('settingsModal');
+const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+const cfgPreset = document.getElementById('cfgPreset');
+const cfgSubtitle = document.getElementById('cfgSubtitle');
+const cfgPatronType = document.getElementById('cfgPatronType');
+const cfgPatronNameWrap = document.getElementById('cfgPatronNameWrap');
+const cfgPatronName = document.getElementById('cfgPatronName');
+const cfgPatronDateWrap = document.getElementById('cfgPatronDateWrap');
+const cfgPatronDay = document.getElementById('cfgPatronDay');
+const cfgPatronMonth = document.getElementById('cfgPatronMonth');
+const cfgPatronNote = document.getElementById('cfgPatronNote');
+const cfgLocalEnabled = document.getElementById('cfgLocalEnabled');
+const cfgLocalFields = document.getElementById('cfgLocalFields');
+const cfgLocalName = document.getElementById('cfgLocalName');
+const cfgLocalDay = document.getElementById('cfgLocalDay');
+const cfgLocalMonth = document.getElementById('cfgLocalMonth');
+const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+const shareSettingsBtn = document.getElementById('shareSettingsBtn');
+const resetSettingsBtn = document.getElementById('resetSettingsBtn');
+
+function populateSettingsSelects() {
+  cfgPreset.innerHTML = Object.entries(CITY_PRESETS)
+    .map(([key, p]) => `<option value="${key}">${escapeHtml(p.label)}</option>`)
+    .join('');
+
+  const dayOptions = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+  const monthOptions = monthNamesEl.map((name, i) => `<option value="${i + 1}">${name}</option>`).join('');
+
+  cfgPatronDay.innerHTML = dayOptions;
+  cfgPatronMonth.innerHTML = monthOptions;
+  cfgLocalDay.innerHTML = dayOptions;
+  cfgLocalMonth.innerHTML = monthOptions;
+}
+
+function updatePatronTypeUI() {
+  const type = cfgPatronType.value;
+  cfgPatronNameWrap.classList.toggle('cfg-hidden', type === 'none');
+  cfgPatronDateWrap.classList.toggle('cfg-hidden', type !== 'fixed');
+
+  const notes = {
+    fixed: 'Μήνες Σεπ–Δεκ αντιστοιχούν στο έτος έναρξης, Ιαν–Ιούν στο επόμενο έτος.',
+    st_george: 'Εορτάζεται 23 Απριλίου, εκτός αν το Πάσχα πέφτει από 23/4 και μετά (μεταφέρεται Δευτέρα του Πάσχα).',
+    zoodochos: 'Κινητή εορτή: Παρασκευή της Διακαινησίμου (5 ημέρες μετά το Πάσχα).',
+    ascension: 'Κινητή εορτή: Πέμπτη της Αναλήψεως (39 ημέρες μετά το Πάσχα).',
+    none: 'Δεν θα προστεθεί αργία πολιούχου στο ημερολόγιο.'
+  };
+  cfgPatronNote.textContent = notes[type] || '';
+}
+
+function fillSettingsForm(s) {
+  cfgPreset.value = CITY_PRESETS[s.preset] ? s.preset : 'custom';
+  cfgSubtitle.value = s.subtitle;
+  cfgPatronType.value = s.patronType;
+  cfgPatronName.value = s.patronName;
+  cfgPatronDay.value = String(s.patronDay);
+  cfgPatronMonth.value = String(s.patronMonth);
+  cfgLocalEnabled.checked = s.localHolidayEnabled;
+  cfgLocalName.value = s.localHolidayName;
+  cfgLocalDay.value = String(s.localHolidayDay);
+  cfgLocalMonth.value = String(s.localHolidayMonth);
+  cfgLocalFields.classList.toggle('cfg-hidden', !s.localHolidayEnabled);
+  updatePatronTypeUI();
+}
+
+function readSettingsForm() {
+  return normalizeSettings({
+    preset: cfgPreset.value,
+    subtitle: cfgSubtitle.value,
+    patronType: cfgPatronType.value,
+    patronName: cfgPatronName.value,
+    patronDay: cfgPatronDay.value,
+    patronMonth: cfgPatronMonth.value,
+    localHolidayEnabled: cfgLocalEnabled.checked,
+    localHolidayName: cfgLocalName.value,
+    localHolidayDay: cfgLocalDay.value,
+    localHolidayMonth: cfgLocalMonth.value
+  });
+}
+
+function buildShareUrl(s) {
+  const baseUrl = window.location.origin && window.location.origin !== 'null'
+    ? window.location.origin + window.location.pathname
+    : window.location.href.split('?')[0];
+  const params = new URLSearchParams();
+  if (s.preset && s.preset !== 'custom') params.set('preset', s.preset);
+  params.set('school', s.subtitle);
+  params.set('pt', s.patronType);
+  if (s.patronType !== 'none' && s.patronName) params.set('pn', s.patronName);
+  if (s.patronType === 'fixed') {
+    params.set('pd', String(s.patronDay));
+    params.set('pm', String(s.patronMonth));
+  }
+  if (s.localHolidayEnabled && s.localHolidayName) {
+    params.set('lhn', s.localHolidayName);
+    params.set('lhd', String(s.localHolidayDay));
+    params.set('lhm', String(s.localHolidayMonth));
+  }
+  return `${baseUrl}?${params.toString()}`;
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+}
+
+populateSettingsSelects();
+applyHeaderSubtitle();
+
+settingsBtn.addEventListener('click', () => {
+  fillSettingsForm(appSettings);
+  settingsModal.classList.add('active');
+});
+
+closeSettingsBtn.addEventListener('click', () => {
+  settingsModal.classList.remove('active');
+});
+
+settingsModal.addEventListener('click', (e) => {
+  if (e.target === settingsModal) {
+    settingsModal.classList.remove('active');
+  }
+});
+
+cfgPreset.addEventListener('change', () => {
+  const key = cfgPreset.value;
+  if (key !== 'custom' && CITY_PRESETS[key]) {
+    fillSettingsForm({ preset: key, ...CITY_PRESETS[key] });
+  }
+});
+
+[cfgSubtitle, cfgPatronName, cfgPatronDay, cfgPatronMonth, cfgLocalName, cfgLocalDay, cfgLocalMonth].forEach(el => {
+  el.addEventListener('input', () => { cfgPreset.value = 'custom'; });
+  el.addEventListener('change', () => { cfgPreset.value = 'custom'; });
+});
+
+cfgPatronType.addEventListener('change', () => {
+  cfgPreset.value = 'custom';
+  const defaultMovableNames = {
+    st_george: 'Αγ. Γεωργίου',
+    zoodochos: 'Ζωοδ. Πηγή',
+    ascension: 'Αναλήψεως'
+  };
+  if (defaultMovableNames[cfgPatronType.value]) {
+    cfgPatronName.value = defaultMovableNames[cfgPatronType.value];
+  }
+  updatePatronTypeUI();
+});
+
+cfgLocalEnabled.addEventListener('change', () => {
+  cfgPreset.value = 'custom';
+  cfgLocalFields.classList.toggle('cfg-hidden', !cfgLocalEnabled.checked);
+});
+
+saveSettingsBtn.addEventListener('click', () => {
+  appSettings = readSettingsForm();
+  saveSettingsToStorage(appSettings);
+  applyHeaderSubtitle();
+  try {
+    if (window.location.search) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  } catch {}
+  validateAndRender();
+  settingsModal.classList.remove('active');
+  showToast('✅ Οι ρυθμίσεις σχολείου αποθηκεύτηκαν!');
+});
+
+shareSettingsBtn.addEventListener('click', async () => {
+  const currentFormSettings = readSettingsForm();
+  const shareUrl = buildShareUrl(currentFormSettings);
+  try {
+    await copyTextToClipboard(shareUrl);
+    showToast('🔗 Ο σύνδεσμος αντιγράφηκε στο πρόχειρο!');
+  } catch {
+    showToast('❌ Αδυναμία αντιγραφής συνδέσμου', true);
+  }
+});
+
+resetSettingsBtn.addEventListener('click', () => {
+  appSettings = { ...DEFAULT_SETTINGS };
+  clearSettingsStorage();
+  applyHeaderSubtitle();
+  try {
+    if (window.location.search) {
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  } catch {}
+  fillSettingsForm(appSettings);
+  validateAndRender();
+  settingsModal.classList.remove('active');
+  showToast('🔄 Επαναφορά στις προεπιλογές (Ψυχικό)');
+});
+
+// Κλείσιμο ενεργού modal με το πλήκτρο Escape
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && aboutModal.classList.contains('active')) {
-    aboutModal.classList.remove('active');
+  if (e.key === 'Escape') {
+    if (aboutModal.classList.contains('active')) aboutModal.classList.remove('active');
+    if (settingsModal.classList.contains('active')) settingsModal.classList.remove('active');
   }
 });
 
