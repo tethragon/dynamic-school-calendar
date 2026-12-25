@@ -21,10 +21,10 @@
   .container { max-width: 1400px; margin: 0 auto; }
   header {
     background: white;
-    padding: 30px;
+    padding: 22px 26px;
     border-radius: 20px;
     box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     text-align: center;
     position: relative;
   }
@@ -33,29 +33,37 @@
     align-items: center;
     justify-content: center;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     flex-wrap: wrap;
   }
   h1 {
     color: #4a3f8f;
-    font-size: 2.2em;
+    font-size: 2.1em;
     margin-bottom: 0;
   }
   .subtitle {
     color: #666;
-    margin-bottom: 22px;
-    font-size: 1.05em;
+    margin-bottom: 16px;
+    font-size: 1.02em;
+  }
+  .header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
   }
   .selector {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     background: #f5f3ff;
-    padding: 10px 18px;
+    padding: 8px 16px;
     border-radius: 50px;
     border: 1.5px solid #e0e7ff;
     flex-wrap: wrap;
     justify-content: center;
+    max-width: 100%;
   }
   .selector label { font-weight: 600; color: #4a3f8f; }
   .year-stepper {
@@ -143,22 +151,23 @@
     font-size: 0.85em;
     margin-top: 6px;
     font-weight: 600;
-    min-height: 1.2em;
   }
+  .error-msg:empty { display: none; }
 
   .export-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: 18px;
-    padding: 12px 24px;
+    padding: 13px 22px;
     background: linear-gradient(135deg, #e53e3e, #c53030);
     color: white;
     border: none;
     border-radius: 50px;
-    font-size: 1em;
+    font-size: 0.98em;
     font-weight: 700;
     cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
     box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
     transition: all 0.25s;
   }
@@ -738,23 +747,24 @@
       </button>
     </div>
     <p class="subtitle">Σχολείο Ψυχικού — Αθήνα</p>
-    <div class="selector">
-      <label for="yearInput">Σχολική Χρονιά:</label>
-      <div class="year-stepper">
-        <button type="button" id="prevYearBtn" class="year-step-btn" title="Προηγούμενη σχολική χρονιά" aria-label="Προηγούμενη σχολική χρονιά">‹</button>
-        <input type="text" id="yearInput" class="year-input" placeholder="π.χ. 2026" maxlength="4" inputmode="numeric" aria-label="Έτος έναρξης σχολικής χρονιάς">
-        <button type="button" id="nextYearBtn" class="year-step-btn" title="Επόμενη σχολική χρονιά" aria-label="Επόμενη σχολική χρονιά">›</button>
+    <div class="header-controls">
+      <div class="selector">
+        <label for="yearInput">Σχολική Χρονιά:</label>
+        <div class="year-stepper">
+          <button type="button" id="prevYearBtn" class="year-step-btn" title="Προηγούμενη σχολική χρονιά" aria-label="Προηγούμενη σχολική χρονιά">‹</button>
+          <input type="text" id="yearInput" class="year-input" placeholder="π.χ. 2026" maxlength="4" inputmode="numeric" aria-label="Έτος έναρξης σχολικής χρονιάς">
+          <button type="button" id="nextYearBtn" class="year-step-btn" title="Επόμενη σχολική χρονιά" aria-label="Επόμενη σχολική χρονιά">›</button>
+        </div>
+        <span class="year-preview" id="yearPreview"></span>
+        <button type="button" id="resetYearBtn" class="reset-year-btn hidden" title="Επιστροφή στην τρέχουσα σχολική χρονιά">Τρέχουσα</button>
       </div>
-      <span class="year-preview" id="yearPreview"></span>
-      <button type="button" id="resetYearBtn" class="reset-year-btn hidden" title="Επιστροφή στην τρέχουσα σχολική χρονιά">Τρέχουσα</button>
+      <button id="exportBtn" class="export-btn" title="Εξαγωγή σε PDF (Α4 Portrait)">
+        <svg viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M12,12L16,16H13.5V19H10.5V16H8L12,12Z"/></svg>
+        Εξαγωγή σε PDF
+      </button>
     </div>
     <div class="selector-hint">Χρησιμοποίησε τα βελάκια ‹ › ή πληκτρολόγησε οποιοδήποτε έτος</div>
     <div class="error-msg" id="errorMsg"></div>
-    <br>
-    <button id="exportBtn" class="export-btn" title="Εξαγωγή σε PDF (Α4 Portrait)">
-      <svg viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M12,12L16,16H13.5V19H10.5V16H8L12,12Z"/></svg>
-      Εξαγωγή σε PDF
-    </button>
   </header>
 
   <div class="summary" id="summary"></div>
